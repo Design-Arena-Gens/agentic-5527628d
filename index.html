@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Banana - Cinematic ASMR Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2a1810 0%, #4a3020 50%, #3a2418 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .scene-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .background-blur {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255, 191, 0, 0.3) 0%, rgba(218, 165, 32, 0.2) 40%, transparent 70%);
+            filter: blur(80px);
+            z-index: 1;
+        }
+
+        .wooden-board {
+            position: relative;
+            width: 500px;
+            height: 300px;
+            background: linear-gradient(135deg, #8b6f47 0%, #6b5539 100%);
+            border-radius: 10px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 1px 3px rgba(255, 255, 255, 0.1);
+            z-index: 2;
+            transform: rotateX(5deg) rotateY(-2deg);
+        }
+
+        .wooden-board::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0, 0, 0, 0.03) 40px, rgba(0, 0, 0, 0.03) 80px);
+            border-radius: 10px;
+        }
+
+        .glass-banana {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            width: 300px;
+            height: 120px;
+            z-index: 3;
+        }
+
+        .banana-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 0.4));
+        }
+
+        .banana-shape {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .banana-path {
+            fill: url(#glassGradient);
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 2;
+            opacity: 0.95;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: brightness(1) drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+            }
+            50% {
+                filter: brightness(1.15) drop-shadow(0 0 35px rgba(255, 215, 0, 0.8));
+            }
+        }
+
+        .banana-highlight {
+            position: absolute;
+            width: 80px;
+            height: 40px;
+            top: 30%;
+            left: 35%;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(8px);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.1);
+            }
+        }
+
+        .reflection {
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%) scaleY(-0.6) rotateX(180deg);
+            width: 300px;
+            height: 120px;
+            opacity: 0.15;
+            filter: blur(3px);
+        }
+
+        .knife-hand {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-30%);
+            z-index: 4;
+            animation: knifeHover 2s ease-in-out infinite;
+        }
+
+        @keyframes knifeHover {
+            0%, 100% {
+                transform: translateX(-30%) translateY(0px);
+            }
+            50% {
+                transform: translateX(-30%) translateY(-8px);
+            }
+        }
+
+        .knife {
+            position: relative;
+            width: 200px;
+            height: 40px;
+        }
+
+        .knife-blade {
+            position: absolute;
+            width: 140px;
+            height: 30px;
+            background: linear-gradient(135deg, #e8e8e8 0%, #c0c0c0 50%, #a8a8a8 100%);
+            clip-path: polygon(0 50%, 100% 0, 100% 100%);
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4));
+            animation: bladeShine 2s linear infinite;
+        }
+
+        @keyframes bladeShine {
+            0%, 100% {
+                filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4)) brightness(1);
+            }
+            50% {
+                filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4)) brightness(1.3);
+            }
+        }
+
+        .knife-handle {
+            position: absolute;
+            right: 0;
+            width: 70px;
+            height: 25px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 0 5px 5px 0;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .gloved-hand {
+            position: absolute;
+            right: -50px;
+            top: -20px;
+            width: 80px;
+            height: 100px;
+            background: #1a1a1a;
+            border-radius: 40% 40% 50% 50%;
+            transform: rotate(-10deg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .gloved-hand::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 50px;
+            background: #1a1a1a;
+            top: 20px;
+            left: -15px;
+            border-radius: 50%;
+        }
+
+        .light-spot-1, .light-spot-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .light-spot-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 191, 0, 0.3) 0%, transparent 70%);
+            top: 20%;
+            left: 20%;
+        }
+
+        .light-spot-2 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(218, 165, 32, 0.25) 0%, transparent 70%);
+            bottom: 20%;
+            right: 20%;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.1);
+            }
+        }
+
+        .ambient-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 215, 0, 0.6);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+            filter: blur(1px);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) translateX(50px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene-container">
+        <div class="background-blur"></div>
+        <div class="light-spot-1"></div>
+        <div class="light-spot-2"></div>
+
+        <div class="ambient-particles" id="particles"></div>
+
+        <div class="wooden-board">
+            <div class="glass-banana">
+                <div class="banana-body">
+                    <svg class="banana-shape" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="glassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:rgba(255, 235, 59, 0.85);stop-opacity:1" />
+                                <stop offset="30%" style="stop-color:rgba(255, 215, 0, 0.9);stop-opacity:1" />
+                                <stop offset="60%" style="stop-color:rgba(255, 193, 7, 0.85);stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:rgba(255, 179, 0, 0.8);stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="innerGlow">
+                                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <path class="banana-path"
+                              d="M 40,60 Q 60,30 100,25 T 180,35 Q 240,45 270,65 Q 280,75 270,85 Q 240,95 180,95 T 100,85 Q 60,80 40,70 Z"
+                              filter="url(#innerGlow)"/>
+                    </svg>
+                    <div class="banana-highlight"></div>
+                </div>
+
+                <div class="reflection">
+                    <svg class="banana-shape" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+                        <path class="banana-path"
+                              d="M 40,60 Q 60,30 100,25 T 180,35 Q 240,45 270,65 Q 280,75 270,85 Q 240,95 180,95 T 100,85 Q 60,80 40,70 Z"/>
+                    </svg>
+                </div>
+
+                <div class="knife-hand">
+                    <div class="knife">
+                        <div class="knife-blade"></div>
+                        <div class="knife-handle"></div>
+                    </div>
+                    <div class="gloved-hand"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create ambient particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
